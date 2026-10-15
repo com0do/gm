@@ -2,14 +2,14 @@
 # target-version, production/mypy/mypy.ini python_version, and the CI
 # matrix in .github/workflows/ci.yml).
 #
-# Install once (venv- and system-Python aware):
+# Install once:
 #     make prereq
-# or by hand:
-#     pip install -r production/requirements.txt
+# into the active venv, else into <tree>/.venv (created; uv if on PATH, else python -m venv +
+# pip), which make then uses without activation.  Never into the system Python: distro and
+# uv-managed interpreters are externally managed (PEP 668).  production/tools/prereq.sh.
 #
 # ---- runtime ----------------------------------------------------------
-# YAML loading -- pkg.yaml (target.pkg.mk YAML mode), image manifests,
-# pydep's pkg.yaml -> lib bridge.
+# YAML loading -- pkg.yaml (target.pkg.mk YAML mode), image manifests.
 PyYAML>=6.0,<7
 
 # Draft 2020-12 schema validation for pkg.yaml.
@@ -27,9 +27,12 @@ diff-cover>=8.0,<10
 
 # ---- lint -------------------------------------------------------------
 # precheck.sh probes for these and skips gracefully if missing.  Not
-# needed for `make` builds; only for `make precheck` locally / CI.
-# Bounds mirror .github/workflows/ci.yml so `make prereq` and CI stay
-# in sync (both are `<next_major` ranges; the AGENTS.md exact-pin
-# guideline applies to reference-build tooling, not our lint chain).
+# needed for `make` builds; only for `make precheck` locally / CI (the
+# CI precheck job installs this file with `make prereq`).  `<next_major`
+# ranges: the exact-pin guideline applies to reference-build tooling,
+# not our lint chain.
 ruff>=0.6,<1
 mypy>=1.10,<2
+# PyYAML ships no type information: without the stubs mypy reports every `import yaml`, despite
+# ignore_missing_imports (production/mypy/mypy.ini).
+types-PyYAML>=6,<7

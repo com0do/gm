@@ -49,7 +49,8 @@ from pathlib import Path
 try:
     import yaml
 except ImportError:
-    sys.stderr.write("container: missing PyYAML (pip install --user pyyaml)\n")
+    sys.stderr.write("container: missing PyYAML (`make prereq` in the gm tree, or "
+                     "`pip install pyyaml` inside an active venv)\n")
     raise
 
 

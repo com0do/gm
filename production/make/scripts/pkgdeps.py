@@ -56,11 +56,9 @@ from typing import Dict, List, Optional, Set
 try:
     import yaml  # type: ignore[import-untyped]
 except ImportError:
-    in_venv = sys.prefix != sys.base_prefix
-    tail = " (inside your active venv; do NOT use --user)" if in_venv \
-           else " --user  (or without --user for system-wide)"
-    print(f"pkgdeps: missing Python dep 'yaml'.\n"
-          f"    fix:  {sys.executable} -m pip install PyYAML{tail}",
+    print(f"pkgdeps: missing Python dep 'yaml' (PyYAML).\n"
+          f"    fix:  make prereq\n"
+          f"    python: {sys.executable}",
           file=sys.stderr)
     sys.exit(2)
 
